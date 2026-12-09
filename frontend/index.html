@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Smart Hospital — Appointment & Queue System</title>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- =========================================================
+       NAVBAR
+       ========================================================= -->
+
+  <nav class="navbar">
+
+    <a class="brand" href="index.html">
+      <span>🏥</span>
+      Smart Hospital
+    </a>
+
+    <button
+      class="nav-toggle"
+      aria-label="Toggle menu"
+      type="button"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="nav-links" id="nav-links">
+
+      <a href="index.html">
+        Home
+      </a>
+
+      <a href="doctors.html">
+        Doctors
+      </a>
+
+      <a href="login.html">
+        Login
+      </a>
+
+      <a
+        href="register.html"
+        class="btn btn-primary btn-sm"
+      >
+        Register
+      </a>
+
+    </div>
+
+  </nav>
+
+
+  <!-- =========================================================
+       HERO SECTION
+       ========================================================= -->
+
+  <section class="hero">
+
+    <h1>
+      Your Health, Our Priority
+    </h1>
+
+    <p>
+      Book appointments with top doctors, skip waiting-room
+      guesswork with our live dynamic queue system.
+    </p>
+
+    <div class="hero-btns">
+
+      <a href="register.html">
+        <button
+          type="button"
+          class="btn-white"
+        >
+          Get Started
+        </button>
+      </a>
+
+      <a href="login.html">
+        <button
+          type="button"
+          class="btn-ghost"
+        >
+          Sign In
+        </button>
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================================
+       HOSPITAL SECTION
+       ========================================================= -->
+
+  <section
+    style="
+      max-width:1100px;
+      margin:0 auto 3rem;
+      padding:0 1.25rem;
+    "
+  >
+
+    <h2
+      style="
+        text-align:center;
+        margin-bottom:1.5rem;
+      "
+    >
+      🏥 Our Hospital
+    </h2>
+
+
+    <!-- IMPORTANT:
+         hospitals.js searches for this exact ID.
+    -->
+
+    <div
+      id="hospital-list"
+      style="
+        display:grid;
+        gap:1.25rem;
+        grid-template-columns:
+        repeat(auto-fill,minmax(280px,1fr));
+      "
+    >
+
+      <!-- Loading message -->
+
+      <div
+        class="card"
+        style="text-align:center;"
+      >
+
+        <div
+          style="
+            font-size:3rem;
+            margin-bottom:.5rem;
+          "
+        >
+          🏥
+        </div>
+
+        <h3>
+          Loading Hospital...
+        </h3>
+
+        <p class="text-muted">
+          Please wait.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================================
+       FEATURES
+       ========================================================= -->
+
+  <section class="features">
+
+
+    <div class="feature-card">
+
+      <div class="feature-icon">
+        📅
+      </div>
+
+      <h3>
+        Easy Booking
+      </h3>
+
+      <p>
+        Book appointments in seconds — choose your doctor,
+        date, and time slot.
+      </p>
+
+    </div>
+
+
+    <div class="feature-card">
+
+      <div class="feature-icon">
+        🔢
+      </div>
+
+      <h3>
+        Dynamic Queue
+      </h3>
+
+      <p>
+        Get a live token number the moment you book.
+        Know exactly where you stand.
+      </p>
+
+    </div>
+
+
+    <div class="feature-card">
+
+      <div class="feature-icon">
+        👨‍⚕️
+      </div>
+
+      <h3>
+        Top Specialists
+      </h3>
+
+      <p>
+        Browse qualified doctors across multiple departments
+        and specializations.
+      </p>
+
+    </div>
+
+
+    <div class="feature-card">
+
+      <div class="feature-icon">
+        📱
+      </div>
+
+      <h3>
+        Track Anytime
+      </h3>
+
+      <p>
+        Monitor your appointment status and queue position
+        from any device.
+      </p>
+
+    </div>
+
+
+  </section>
+
+
+  <!-- =========================================================
+       HOW IT WORKS
+       ========================================================= -->
+
+  <section
+    style="
+      max-width:1100px;
+      margin:0 auto 3rem;
+      padding:0 1.25rem;
+    "
+  >
+
+    <h2
+      style="
+        text-align:center;
+        margin-bottom:1.5rem;
+      "
+    >
+      How It Works
+    </h2>
+
+
+    <div
+      style="
+        display:grid;
+        gap:1.25rem;
+        grid-template-columns:
+        repeat(auto-fill,minmax(200px,1fr));
+      "
+    >
+
+
+      <div
+        class="card"
+        style="text-align:center;"
+      >
+
+        <div
+          style="
+            font-size:2rem;
+            margin-bottom:.5rem;
+          "
+        >
+          1️⃣
+        </div>
+
+        <h4>
+          Register
+        </h4>
+
+        <p class="text-muted">
+          Create your free patient account in under a minute.
+        </p>
+
+      </div>
+
+
+      <div
+        class="card"
+        style="text-align:center;"
+      >
+
+        <div
+          style="
+            font-size:2rem;
+            margin-bottom:.5rem;
+          "
+        >
+          2️⃣
+        </div>
+
+        <h4>
+          Find a Doctor
+        </h4>
+
+        <p class="text-muted">
+          Browse by specialization and check availability.
+        </p>
+
+      </div>
+
+
+      <div
+        class="card"
+        style="text-align:center;"
+      >
+
+        <div
+          style="
+            font-size:2rem;
+            margin-bottom:.5rem;
+          "
+        >
+          3️⃣
+        </div>
+
+        <h4>
+          Book
+        </h4>
+
+        <p class="text-muted">
+          Pick a date and time — confirm your appointment instantly.
+        </p>
+
+      </div>
+
+
+      <div
+        class="card"
+        style="text-align:center;"
+      >
+
+        <div
+          style="
+            font-size:2rem;
+            margin-bottom:.5rem;
+          "
+        >
+          4️⃣
+        </div>
+
+        <h4>
+          Get Your Token
+        </h4>
+
+        <p class="text-muted">
+          A queue token is issued automatically.
+          Track it live.
+        </p>
+
+      </div>
+
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+
+  <footer class="footer">
+
+    &copy; 2026 Smart Hospital Appointment &amp; Queue System.
+    All rights reserved.
+
+  </footer>
+
+
+  <!-- =========================================================
+       JAVASCRIPT
+       IMPORTANT ORDER:
+       1. api.js
+       2. hospitals.js
+       ========================================================= -->
+
+  <script src="js/api.js"></script>
+
+  <script src="js/hospitals.js"></script>
+
+
+  <!-- =========================================================
+       LOGIN SESSION NAVBAR
+       ========================================================= -->
+
+  <script>
+
+    document.addEventListener(
+      'DOMContentLoaded',
+      () => {
+
+        const patient = Session.get();
+
+        const links =
+          document.getElementById('nav-links');
+
+
+        if (!links) {
+          return;
+        }
+
+
+        if (patient) {
+
+          links.innerHTML = `
+
+            <a href="patient-dashboard.html">
+              Dashboard
+            </a>
+
+            <a href="doctors.html">
+              Doctors
+            </a>
+
+            <a href="my-appointments.html">
+              My Appointments
+            </a>
+
+            <a href="queue.html">
+              Queue
+            </a>
+
+            <button
+              class="btn btn-sm btn-outline"
+              id="logout-btn"
+              type="button"
+            >
+              Logout
+            </button>
+
+          `;
+
+
+          const logoutButton =
+            document.getElementById('logout-btn');
+
+
+          if (logoutButton) {
+
+            logoutButton.addEventListener(
+              'click',
+              () => {
+
+                Session.clear();
+
+                window.location.href =
+                  'index.html';
+
+              }
+            );
+
+          }
+
+        }
+
+      }
+    );
+
+  </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Doctors — Smart Hospital</title>
+
+  <link
+    rel="stylesheet"
+    href="css/style.css"
+  />
+</head>
+
+
+<body>
+
+
+  <!-- =========================================================
+       NAVBAR
+       ========================================================= -->
+
+  <nav class="navbar">
+
+    <a
+      class="brand"
+      href="index.html"
+    >
+      <span>🏥</span>
+      Smart Hospital
+    </a>
+
+
+    <!-- Mobile menu button -->
+
+    <button
+      class="nav-toggle"
+      aria-label="Toggle menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+
+    <!-- Navigation links -->
+
+    <div
+      class="nav-links"
+      id="nav-links"
+    >
+
+      <a href="patient-dashboard.html">
+        Dashboard
+      </a>
+
+      <a
+        href="doctors.html"
+        class="active"
+      >
+        Doctors
+      </a>
+
+      <a href="my-appointments.html">
+        Appointments
+      </a>
+
+      <a href="queue.html">
+        Queue
+      </a>
+
+    </div>
+
+  </nav>
+
+
+
+  <!-- =========================================================
+       MAIN PAGE
+       ========================================================= -->
+
+  <div class="page">
+
+
+    <!-- =======================================================
+         PAGE HEADER
+         ======================================================= -->
+
+    <div class="page-header">
+
+      <h2>
+        👨‍⚕️ Available Doctors
+      </h2>
+
+
+      <a href="book-appointment.html">
+
+        <button class="btn btn-primary">
+
+          📅 Book Appointment
+
+        </button>
+
+      </a>
+
+    </div>
+
+
+
+    <!-- =======================================================
+         SEARCH / FILTER BAR
+         ======================================================= -->
+
+    <div
+      class="card"
+      style="margin-bottom:1.5rem;"
+    >
+
+      <div
+        style="
+          display:flex;
+          gap:1rem;
+          flex-wrap:wrap;
+          align-items:flex-end;
+        "
+      >
+
+
+        <!-- =================================================
+             DOCTOR NAME
+             ================================================= -->
+
+        <div
+          style="
+            flex:1;
+            min-width:180px;
+          "
+        >
+
+          <label
+            class="text-sm"
+            style="
+              font-weight:500;
+              display:block;
+              margin-bottom:.3rem;
+            "
+          >
+            Doctor Name
+          </label>
+
+
+          <input
+            type="text"
+            id="search-input"
+            class="form-control"
+            placeholder="e.g. Arun Kumar"
+          />
+
+        </div>
+
+
+
+        <!-- =================================================
+             AREA
+             ================================================= -->
+
+        <div
+          style="
+            flex:1;
+            min-width:180px;
+          "
+        >
+
+          <label
+            class="text-sm"
+            style="
+              font-weight:500;
+              display:block;
+              margin-bottom:.3rem;
+            "
+          >
+            Area
+          </label>
+
+
+          <input
+            type="text"
+            id="area-input"
+            class="form-control"
+            placeholder="e.g. Chennai"
+          />
+
+        </div>
+
+
+
+        <!-- =================================================
+             HOSPITAL NAME
+             ================================================= -->
+
+        <div
+          style="
+            flex:1;
+            min-width:180px;
+          "
+        >
+
+          <label
+            class="text-sm"
+            style="
+              font-weight:500;
+              display:block;
+              margin-bottom:.3rem;
+            "
+          >
+            Hospital Name
+          </label>
+
+
+          <input
+            type="text"
+            id="hospital-input"
+            class="form-control"
+            placeholder="e.g. Smart Hospital"
+          />
+
+        </div>
+
+
+
+        <!-- =================================================
+             AVAILABILITY
+             ================================================= -->
+
+        <div
+          style="
+            min-width:160px;
+          "
+        >
+
+          <label
+            class="text-sm"
+            style="
+              font-weight:500;
+              display:block;
+              margin-bottom:.3rem;
+            "
+          >
+            Availability
+          </label>
+
+
+          <select
+            id="filter-available"
+            class="form-control"
+          >
+
+            <option value="">
+              All Doctors
+            </option>
+
+            <option value="true">
+              Available Only
+            </option>
+
+            <option value="false">
+              Unavailable
+            </option>
+
+          </select>
+
+        </div>
+
+
+
+        <!-- =================================================
+             CLEAR BUTTON
+             ================================================= -->
+
+        <button
+          class="btn btn-outline btn-sm"
+          id="clear-filters"
+        >
+          Clear
+        </button>
+
+
+      </div>
+
+    </div>
+
+
+
+    <!-- =======================================================
+         ALERT
+         ======================================================= -->
+
+    <div
+      id="alert"
+      class="alert hidden"
+    ></div>
+
+
+
+    <!-- =======================================================
+         LOADING SPINNER
+         ======================================================= -->
+
+    <div
+      id="spinner"
+      class="spinner-wrap"
+    >
+
+      <div class="spinner"></div>
+
+    </div>
+
+
+
+    <!-- =======================================================
+         DOCTOR COUNT
+         ======================================================= -->
+
+    <div
+      id="doctor-count"
+      class="text-muted text-sm"
+      style="
+        margin-bottom:1rem;
+        display:none;
+      "
+    ></div>
+
+
+
+    <!-- =======================================================
+         DOCTORS GRID
+         ======================================================= -->
+
+    <div
+      class="card-grid"
+      id="doctors-grid"
+    ></div>
+
+
+  </div>
+
+
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+
+  <footer class="footer">
+
+    &copy; 2026 Smart Hospital
+
+  </footer>
+
+
+
+  <!-- =========================================================
+       JAVASCRIPT
+       ========================================================= -->
+
+  <script src="js/api.js"></script>
+
+  <script src="js/doctors.js"></script>
+
+
+</body>
+
+</html>

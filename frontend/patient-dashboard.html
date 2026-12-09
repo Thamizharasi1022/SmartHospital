@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Smart Hospital</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="brand" href="index.html"><span>🏥</span> Smart Hospital</a>
+  <button class="nav-toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links">
+    <a href="patient-dashboard.html">Dashboard</a>
+    <a href="doctors.html">Doctors</a>
+    <a href="my-appointments.html">Appointments</a>
+    <a href="queue.html">Queue</a>
+    <button class="btn btn-sm btn-outline" id="logout-btn">Logout</button>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- Welcome -->
+  <div style="margin-bottom:1.75rem;">
+    <h2 id="welcome-msg">Welcome back! 👋</h2>
+    <p class="text-muted" id="patient-email"></p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid" id="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon blue">📅</div>
+      <div>
+        <div class="stat-value" id="stat-total">—</div>
+        <div class="stat-label">Total Appointments</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green">✅</div>
+      <div>
+        <div class="stat-value" id="stat-upcoming">—</div>
+        <div class="stat-label">Upcoming (Booked)</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon orange">🏆</div>
+      <div>
+        <div class="stat-value" id="stat-completed">—</div>
+        <div class="stat-label">Completed</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon purple">🎫</div>
+      <div>
+        <div class="stat-value" id="stat-token">—</div>
+        <div class="stat-label">Latest Token #</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick actions -->
+  <div class="quick-actions">
+    <a href="book-appointment.html"><button class="btn btn-primary">📅 Book Appointment</button></a>
+    <a href="doctors.html"><button class="btn btn-outline">👨‍⚕️ Find Doctors</button></a>
+    <a href="my-appointments.html"><button class="btn btn-outline">📋 My Appointments</button></a>
+    <a href="queue.html"><button class="btn btn-outline">🔢 Live Queue</button></a>
+  </div>
+
+  <!-- Upcoming appointments -->
+  <div class="card">
+    <div class="card-title">📅 Upcoming Appointments</div>
+    <div id="upcoming-spinner" class="spinner-wrap"><div class="spinner"></div></div>
+    <div id="upcoming-list"></div>
+  </div>
+
+</div>
+
+<footer class="footer">&copy; 2026 Smart Hospital</footer>
+
+<script src="js/api.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const patient = Session.require();
+  if (!patient) return;
+
+  // Welcome text
+  document.getElementById('welcome-msg').textContent = `Welcome back, ${patient.name}! 👋`;
+  document.getElementById('patient-email').textContent = patient.email || '';
+
+  // Logout
+  document.getElementById('logout-btn').addEventListener('click', () => {
+    Session.clear();
+    window.location.href = 'index.html';
+  });
+
+  // Load appointments
+  const spinner = document.getElementById('upcoming-spinner');
+  const listEl  = document.getElementById('upcoming-list');
+  const { ok, data } = await apiGet(API.appointmentsByPatient(patient.id));
+  spinner.style.display = 'none';
+
+  if (!ok || !Array.isArray(data)) {
+    listEl.innerHTML = `<p class="text-muted">Could not load appointments.</p>`;
+    return;
+  }
+
+  // Stats
+  const total     = data.length;
+  const upcoming  = data.filter(a => a.status === 'BOOKED').length;
+  const completed = data.filter(a => a.status === 'COMPLETED').length;
+  document.getElementById('stat-total').textContent     = total;
+  document.getElementById('stat-upcoming').textContent  = upcoming;
+  document.getElementById('stat-completed').textContent = completed;
+
+  // Latest token (most recent BOOKED)
+  const booked = data.filter(a => a.status === 'BOOKED')
+                     .sort((a, b) => b.appointmentId - a.appointmentId);
+  document.getElementById('stat-token').textContent =
+    booked.length > 0 ? '#' + (booked[0].tokenNumber ?? '—') : '—';
+
+  // Upcoming table
+  const bookedSorted = data
+    .filter(a => a.status === 'BOOKED')
+    .sort((a, b) => new Date(a.appointmentDate) - new Date(b.appointmentDate))
+    .slice(0, 5);
+
+  if (bookedSorted.length === 0) {
+    listEl.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">📅</div>
+        <p>No upcoming appointments.</p>
+        <a href="book-appointment.html"><button class="btn btn-primary" style="margin-top:1rem;">Book Now</button></a>
+      </div>`;
+    return;
+  }
+
+  listEl.innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th><th>Time</th><th>Doctor</th>
+            <th>Reason</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${bookedSorted.map(a => `
+            <tr>
+              <td>${formatDate(a.appointmentDate)}</td>
+              <td>${formatTime(a.appointmentTime)}</td>
+              <td>${a.doctorName || '—'}</td>
+              <td>${a.reason || '—'}</td>
+              <td>${statusBadge(a.status)}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:1rem;text-align:right;">
+      <a href="my-appointments.html" class="btn btn-outline btn-sm">View All →</a>
+    </div>`;
+});
+</script>
+</body>
+</html>

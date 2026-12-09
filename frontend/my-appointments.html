@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Appointments — Smart Hospital</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="brand" href="index.html"><span>🏥</span> Smart Hospital</a>
+  <button class="nav-toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links">
+    <a href="patient-dashboard.html">Dashboard</a>
+    <a href="doctors.html">Doctors</a>
+    <a href="my-appointments.html">Appointments</a>
+    <a href="queue.html">Queue</a>
+    <button class="btn btn-sm btn-outline" id="logout-btn">Logout</button>
+  </div>
+</nav>
+
+<div class="page">
+  <div class="page-header">
+    <h2>📋 My Appointments</h2>
+    <a href="book-appointment.html"><button class="btn btn-primary">📅 Book New</button></a>
+  </div>
+
+  <!-- Filter bar -->
+  <div class="card" style="margin-bottom:1.5rem;">
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-end;">
+      <div style="min-width:160px;">
+        <label class="text-sm" style="font-weight:500;display:block;margin-bottom:.3rem;">
+          Filter by status
+        </label>
+        <select id="filter-status" class="form-control">
+          <option value="">All Statuses</option>
+          <option value="BOOKED">Booked</option>
+          <option value="COMPLETED">Completed</option>
+          <option value="CANCELLED">Cancelled</option>
+        </select>
+      </div>
+      <button class="btn btn-outline btn-sm" id="refresh-btn">🔄 Refresh</button>
+    </div>
+  </div>
+
+  <div id="alert" class="alert hidden"></div>
+  <div id="spinner" class="spinner-wrap"><div class="spinner"></div></div>
+  <div class="card" id="table-card" style="display:none;">
+    <div id="appt-count" class="text-muted text-sm" style="margin-bottom:1rem;"></div>
+    <div class="table-wrap">
+      <table id="appt-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Doctor</th>
+            <th>Specialization</th>
+            <th>Reason</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="appt-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+  <div id="empty-state" class="empty-state" style="display:none;">
+    <div class="empty-icon">📋</div>
+    <p>No appointments found.</p>
+    <a href="book-appointment.html">
+      <button class="btn btn-primary" style="margin-top:1rem;">Book Your First Appointment</button>
+    </a>
+  </div>
+</div>
+
+<footer class="footer">&copy; 2026 Smart Hospital</footer>
+
+<script src="js/api.js"></script>
+<script src="js/appointments.js"></script>
+</body>
+</html>

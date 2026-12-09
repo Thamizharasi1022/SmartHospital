@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Book Appointment — Smart Hospital</title>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+<nav class="navbar">
+
+  <a class="brand" href="index.html">
+    <span>🏥</span> Smart Hospital
+  </a>
+
+  <button class="nav-toggle" aria-label="Toggle menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <div class="nav-links">
+
+    <a href="patient-dashboard.html">
+      Dashboard
+    </a>
+
+    <a href="doctors.html">
+      Doctors
+    </a>
+
+    <a href="my-appointments.html">
+      Appointments
+    </a>
+
+    <a href="queue.html">
+      Queue
+    </a>
+
+    <button
+      class="btn btn-sm btn-outline"
+      id="logout-btn">
+      Logout
+    </button>
+
+  </div>
+
+</nav>
+
+
+<div class="page" style="max-width:640px;">
+
+  <div class="page-header">
+
+    <h2>📅 Book an Appointment</h2>
+
+    <a
+      href="doctors.html"
+      class="btn btn-outline btn-sm">
+      ← Back to Doctors
+    </a>
+
+  </div>
+
+
+  <!-- Booking form -->
+  <div class="card" id="form-card">
+
+    <div
+      id="alert"
+      class="alert hidden">
+    </div>
+
+
+    <form
+      id="booking-form"
+      novalidate>
+
+
+      <!-- Selected Doctor -->
+      <div class="form-group">
+
+        <label>
+          Selected Doctor
+        </label>
+
+        <div
+          id="selected-doctor"
+          style="
+            padding:1rem;
+            border:1px solid #ddd;
+            border-radius:10px;
+            background:#f8f9fa;
+          "
+        >
+
+          <div
+            style="
+              display:flex;
+              align-items:center;
+              gap:.8rem;
+            "
+          >
+
+            <div
+              style="
+                font-size:2rem;
+              "
+            >
+              👨‍⚕️
+            </div>
+
+            <div>
+
+              <div
+                id="doctor-name-display"
+                style="
+                  font-size:1.1rem;
+                  font-weight:600;
+                "
+              >
+                Loading doctor...
+              </div>
+
+              <div
+                id="doctor-specialization-display"
+                class="text-muted text-sm"
+                style="
+                  margin-top:.2rem;
+                "
+              >
+                -
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Doctor ID is automatically filled by JavaScript -->
+        <input
+          type="hidden"
+          id="doctor-id"
+          value=""
+        />
+
+        <div
+          class="field-error"
+          id="err-doctor">
+        </div>
+
+      </div>
+
+
+      <!-- Appointment Date -->
+      <div class="form-group">
+
+        <label for="appt-date">
+          Appointment Date *
+        </label>
+
+        <input
+          type="date"
+          id="appt-date"
+          class="form-control"
+        />
+
+        <div
+          class="field-error"
+          id="err-date">
+        </div>
+
+      </div>
+
+
+      <!-- Doctor Schedule -->
+      <div class="form-group">
+
+        <label>
+          Select Doctor Session *
+        </label>
+
+        <div
+          id="doctor-schedule"
+          style="
+            display:flex;
+            flex-direction:column;
+            gap:.8rem;
+            margin-top:.5rem;
+          "
+        >
+
+          <div
+            style="
+              padding:1rem;
+              border:1px solid #ddd;
+              border-radius:10px;
+              text-align:center;
+              color:#666;
+            "
+          >
+            Select a date to view available sessions.
+          </div>
+
+        </div>
+
+
+        <input
+          type="hidden"
+          id="session"
+          value=""
+        />
+
+
+        <div
+          class="field-error"
+          id="err-session">
+        </div>
+
+      </div>
+
+
+      <!-- Reason -->
+      <div class="form-group">
+
+        <label for="reason">
+          Reason for Visit
+        </label>
+
+        <textarea
+          id="reason"
+          class="form-control"
+          rows="3"
+          placeholder="Briefly describe your symptoms or reason…"
+          style="resize:vertical;"
+        ></textarea>
+
+      </div>
+
+
+      <!-- Patient information -->
+      <div
+        id="patient-info"
+        style="
+          background:var(--light);
+          border-radius:8px;
+          padding:.85rem;
+          margin-bottom:1.1rem;
+          font-size:.9rem;
+          display:none;
+        "
+      >
+
+        <strong>
+          Booking as:
+        </strong>
+
+        <span id="patient-name-display"></span>
+
+        (Patient ID:
+        <span id="patient-id-display"></span>)
+
+      </div>
+
+
+      <!-- Submit -->
+      <button
+        type="submit"
+        class="btn btn-primary btn-full btn-lg"
+        id="submit-btn"
+      >
+        📅 Confirm Appointment
+      </button>
+
+    </form>
+
+  </div>
+
+
+  <!-- Token result -->
+  <div
+    class="token-result"
+    id="token-result"
+  >
+
+    <div
+      style="
+        font-size:2rem;
+        margin-bottom:.5rem;
+      "
+    >
+      🎉
+    </div>
+
+
+    <h3
+      style="
+        margin-bottom:.5rem;
+        color:#0a3622;
+      "
+    >
+      Appointment Confirmed!
+    </h3>
+
+
+    <p
+      style="
+        color:#0a3622;
+        margin-bottom:1rem;
+      "
+    >
+      Your queue token number is:
+    </p>
+
+
+    <div
+      class="big-token"
+      id="token-number"
+    >
+      —
+    </div>
+
+
+    <p
+      style="
+        color:#0a3622;
+        margin-top:.75rem;
+        font-size:.95rem;
+      "
+    >
+      Save this number. It's your position in the queue.
+    </p>
+
+
+    <div
+      id="booking-summary"
+      style="
+        margin-top:1.25rem;
+        text-align:left;
+        background:rgba(255,255,255,.6);
+        border-radius:8px;
+        padding:1rem;
+        font-size:.9rem;
+      "
+    ></div>
+
+
+    <div
+      style="
+        display:flex;
+        gap:1rem;
+        justify-content:center;
+        margin-top:1.25rem;
+        flex-wrap:wrap;
+      "
+    >
+
+      <a href="queue.html">
+
+        <button class="btn btn-success">
+          🔢 View Queue
+        </button>
+
+      </a>
+
+
+      <a href="my-appointments.html">
+
+        <button
+          class="btn btn-outline"
+          style="
+            border-color:#0a3622;
+            color:#0a3622;
+          "
+        >
+          📋 My Appointments
+        </button>
+
+      </a>
+
+
+      <button
+        class="btn btn-outline"
+        id="book-another-btn"
+        style="
+          border-color:#0a3622;
+          color:#0a3622;
+        "
+      >
+        + Book Another
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<footer class="footer">
+  &copy; 2026 Smart Hospital
+</footer>
+
+
+<script src="js/api.js"></script>
+<script src="js/appointment.js"></script>
+
+</body>
+</html>

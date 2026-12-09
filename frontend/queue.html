@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Queue - Smart Hospital</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container nav-inner">
+
+        <a href="index.html" class="brand">
+            🏥 Smart Hospital
+        </a>
+
+        <nav id="nav-links">
+            <a href="index.html">Home</a>
+            <a href="doctors.html">Doctors</a>
+            <a href="appointments.html">My Appointments</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<main class="container" style="padding:2rem 0;">
+
+    <div class="page-header">
+        <h1>🎫 My Queue</h1>
+        <p class="text-muted">
+            Check your token and approximate waiting time.
+        </p>
+    </div>
+
+
+    <div id="loading" style="text-align:center;padding:2rem;">
+        Loading queue...
+    </div>
+
+
+    <div id="error-message"
+         class="alert alert-danger"
+         style="display:none;">
+    </div>
+
+
+    <div id="queue-container" style="display:none;">
+
+        <div class="card"
+             style="max-width:600px;margin:0 auto;padding:2rem;">
+
+            <div style="text-align:center;">
+
+                <div style="font-size:1rem;color:#666;">
+                    Your Token
+                </div>
+
+                <div id="token-number"
+                     style="font-size:4rem;font-weight:700;margin:.5rem 0;">
+                    -
+                </div>
+
+                <span id="token-status"
+                      class="badge badge-success">
+                    WAITING
+                </span>
+
+            </div>
+
+
+            <hr style="margin:1.5rem 0;">
+
+
+            <div style="display:grid;gap:1rem;">
+
+                <div>
+                    <strong>👨‍⚕️ Doctor</strong>
+
+                    <div id="doctor-name"
+                         class="text-muted">
+                        -
+                    </div>
+                </div>
+
+
+                <div>
+                    <strong>👤 Patient</strong>
+
+                    <div id="patient-name"
+                         class="text-muted">
+                        -
+                    </div>
+                </div>
+
+
+                <div>
+                    <strong>📅 Queue Date</strong>
+
+                    <div id="queue-date"
+                         class="text-muted">
+                        -
+                    </div>
+                </div>
+
+
+                <div>
+                    <strong>🕐 Doctor Time</strong>
+
+                    <div id="appointment-time"
+                         class="text-muted">
+                        -
+                    </div>
+                </div>
+
+
+                <div>
+                    <strong>👥 Patients Before You</strong>
+
+                    <div id="patients-before"
+                         class="text-muted">
+                        0
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div style="
+                margin-top:1.5rem;
+                padding:1.2rem;
+                border-radius:12px;
+                background:#f0f7ff;
+                text-align:center;
+            ">
+
+                <div style="font-size:.9rem;color:#666;">
+                    ⏳ Approximate Waiting Time
+                </div>
+
+                <div id="waiting-time"
+                     style="font-size:1.8rem;font-weight:700;margin-top:.3rem;">
+                    -
+                </div>
+
+            </div>
+
+
+            <div style="
+                margin-top:1rem;
+                padding:1rem;
+                border-radius:10px;
+                background:#f8f9fa;
+                text-align:center;
+            ">
+
+                <div style="font-size:.9rem;color:#666;">
+                    🕐 Approximate Time to Visit
+                </div>
+
+                <div id="expected-time"
+                     style="font-size:1.4rem;font-weight:600;margin-top:.3rem;">
+                    -
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div id="empty-message"
+         style="display:none;text-align:center;padding:3rem;">
+
+        <div style="font-size:3rem;">🎫</div>
+
+        <h3>No Queue Found</h3>
+
+        <p class="text-muted">
+            You don't have a queue token for this date.
+        </p>
+
+        <a href="doctors.html"
+           class="btn btn-primary">
+            Book Appointment
+        </a>
+
+    </div>
+
+</main>
+
+
+<script src="js/api.js"></script>
+<script src="js/queue.js"></script>
+
+</body>
+</html>
